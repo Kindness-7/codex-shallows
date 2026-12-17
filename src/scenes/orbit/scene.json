@@ -1,0 +1,10 @@
+{
+  "id": "orbit",
+  "order": 60,
+  "name": "星环来信",
+  "description": "冰蓝星球浮在紫罗兰星云里，星环掠过晨昏线。",
+  "densityLabel": "繁星密度",
+  "action": "点击新星",
+  "hint": "单击星空，点亮一颗十字星。",
+  "densityIcon": "stars"
+}
