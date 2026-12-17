@@ -1,0 +1,20 @@
+{
+  "name": "codex-shallows",
+  "version": "2.0.1",
+  "private": true,
+  "description": "Interactive, locally built macOS backgrounds for the Codex desktop app.",
+  "license": "MIT",
+  "engines": { "node": ">=20.9.0" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:mac": "bash scripts/build.sh",
+    "scene": "node scripts/new-scene.mjs",
+    "covers": "node scripts/covers.cjs",
+    "test": "bash scripts/test.sh",
+    "test:unit": "node --test tests/sea.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "sharp": "0.35.6"
+  }
+}

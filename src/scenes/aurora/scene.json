@@ -1,0 +1,9 @@
+{
+  "id": "aurora",
+  "order": 20,
+  "name": "极光之夜",
+  "description": "星光映着雪峰，极光在夜空中缓缓流动。",
+  "action": "点击流星",
+  "hint": "单击夜空，让一颗流星划过山谷。",
+  "densityLabel": "星光密度"
+}

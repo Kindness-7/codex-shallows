@@ -1,0 +1,9 @@
+{
+  "id": "mist",
+  "order": 50,
+  "name": "晨雾",
+  "description": "薄雾在远山上缓缓流动。",
+  "densityLabel": "雾气浓度",
+  "action": "点击微光",
+  "hint": "单击远山，点亮雾里的一束光。"
+}

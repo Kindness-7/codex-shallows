@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh" data-theme="dark">
+<meta charset="utf-8"><title>浅海 · 本地布局测试</title>
+<style>
+*{box-sizing:border-box}
+:root{--fg:#f5f8fc;--bg:#1a1b21;--line:#ffffff25;--bar:#ffffff13}
+:root[data-theme="light"]{--fg:#202831;--bg:#fff;--line:#12253624;--bar:#1637420a}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,'PingFang SC',sans-serif}
+#root{height:100vh;display:flex;background:var(--bg)}
+aside{width:20%;min-width:165px;max-width:265px;background:var(--bg);border-right:1px solid var(--line);padding:24px 14px}
+nav{display:grid;gap:6px}nav>*{padding:5px 12px}small{opacity:.8;margin-top:19px}
+button{border:none;color:inherit;background:var(--bar);font:inherit;text-align:left;border-radius:9px;cursor:pointer}
+main{flex:1;position:relative;background:var(--bg)}header{padding:18px 24px;background:var(--bg);font-weight:520}
+[role=main],.thread-scroll-container{padding:0 6%;position:absolute;inset:55px 0 0;display:grid;place-content:center;justify-items:center;background:var(--bg)}
+h1{text-align:center;font-size:29px;font-weight:510}
+.ComposerLayoutRoot-test,.MarkdownRoot-test{width:min(650px,60vw)}
+.ComposerLayoutBody-test{min-height:119px;display:flex;flex-direction:column;padding:12px 17px;border:1px solid var(--line);border-radius:22px;background:var(--bg);box-shadow:0 5px 14px #061a3310}
+.ComposerLayoutBody-test button{padding:4px 12px;margin-left:auto}
+textarea{resize:none;background:transparent;border:none;outline:none;flex:1;color:inherit;font:inherit}
+textarea::placeholder{color:inherit;opacity:.8} .MarkdownRoot-test{min-height:330px;font-size:16px}
+[hidden]{display:none!important}
+</style>
+<body><div id="root"><aside class="app-shell-left-panel"><nav><button>＋　新对话</button><span>搜索</span><span>插件</span><small>项目</small><span>浅海</span><span>海流观测</span><small>最近</small><span>浅海鱼群的运动</span><span>水面光影</span></nav></aside>
+<main data-app-shell-main-surface><header class="draggable h-toolbar">浅海</header><div role="main">
+<h1>今天想做点什么？</h1>
+<section hidden class="MarkdownRoot-test"><h2>浅海的鱼群</h2><p>东北风轻轻掠过水面，鱼群向浅滩游去。靠近礁石时，它们会散开，绕过珊瑚，再沿着水流汇合。</p><p>单击水面，会有一圈涟漪。附近几条小鱼会缓缓靠过来。</p></section>
+<div class="ComposerLayoutRoot-test"><div class="ComposerLayoutBody-test"><textarea aria-label="输入" placeholder="发消息"></textarea><button id="interaction-check">↑</button></div></div>
+</div></main></div>
+</body></html>

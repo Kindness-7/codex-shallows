@@ -1,0 +1,10 @@
+{
+  "id": "evening",
+  "order": 30,
+  "name": "日落山岚",
+  "description": "落日越过群山，飞鸟穿过暮色。",
+  "action": "点击惊鸟",
+  "hint": "单击画面，几只飞鸟会从山间飞起。",
+  "densityIcon": "birds",
+  "densityLabel": "飞鸟密度"
+}

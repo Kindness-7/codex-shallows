@@ -1,0 +1,42 @@
+# Local builds and distributables
+/.build/
+/dist/
+/浅海.html
+/场景库.html
+/浅海演示.mp4
+*.app/
+*.dmg
+*.pkg
+*.zip
+*.dSYM/
+*.xcarchive/
+DerivedData/
+
+# Dependencies, reports and caches
+node_modules/
+playwright-report/
+test-results/
+coverage/
+*.log
+.DS_Store
+.AppleDouble/
+._*
+.idea/
+.vscode/
+*.xcuserstate
+xcuserdata/
+
+# Keep local credentials and signing material out of the source repository
+.env
+.env.*
+!.env.example
+.npmrc
+*.p8
+*.p12
+*.pfx
+*.pem
+*.key
+*.cer
+*.keychain*
+*.mobileprovision
+*.provisionprofile

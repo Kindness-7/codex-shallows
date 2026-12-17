@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>浅海 · Codex Ocean</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{color:white;background:#073955;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;user-select:none}
+#water{position:fixed;inset:0;height:100%;width:100%;touch-action:none}
+[data-host]{background:transparent}
+[data-host] #controls,[data-host] #error{display:none!important}
+[hidden]{display:none!important}
+#controls{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));display:flex;align-items:end;gap:10px;flex-direction:column}
+button,select,input{font:inherit;color:#f8ffff;cursor:pointer}
+button{display:grid;place-items:center;background:transparent;border:none;padding:0}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #bbffff;outline-offset:4px}
+.glass{border:1px solid #e5ffff40;background:linear-gradient(135deg,#063c57bd,#041f34c9);box-shadow:0 8px 32px #00203a42,inset 0 1px #ffffff12;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+#gear{width:40px;height:40px;border-radius:50%;opacity:.62;transition:.2s opacity}
+#gear:hover,#gear:focus-visible,#gear[aria-expanded="true"]{opacity:1}
+#panel{width:min(290px,calc(100vw - 40px));border-radius:21px;padding:19px 20px 15px;max-height:calc(100dvh - 98px);overflow:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{letter-spacing:.12em;margin:0;font-weight:570;font-size:19px;line-height:1.4}
+header span{font:500 10px/1.5 ui-rounded,sans-serif;letter-spacing:.15em;color:#a6e8f3}
+p{margin:10px 0 14px;color:#d2f6f9;font-size:12px;line-height:1.68}
+.row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid #ffffff1a}
+#density,#scene{border:1px solid #b5e9ec2f;border-radius:8px;background:#93cee519;padding:4px 7px;color-scheme:dark;font-size:13px}
+#interaction{appearance:none;margin:0;display:flex;align-items:center;padding:3px;background:#bde8f046;border-radius:13px;width:37px;height:22px;transition:background .16s}
+#interaction:after{content:"";background:white;width:16px;height:16px;border-radius:50%;transition:transform .16s}
+#interaction:checked{background:#29b5af}
+#interaction:checked:after{transform:translateX(15px)}
+footer{display:flex;gap:8px;margin-top:8px}
+footer button{min-height:34px;flex:1;border-radius:10px;background:#d9ffff1b;font-size:13px}
+footer button:hover{background:#d9ffff32}
+#error{position:fixed;inset:auto 10% 10%;text-align:center;padding:16px;border-radius:20px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="water" role="img" aria-label="俯瞰浅海，银色鱼群、海龟和鳐鱼在清澈海水中游动。点击水面起一圈涟漪。"></canvas>
+<div id="controls">
+<section id="panel" class="glass" aria-labelledby="name" hidden>
+<header><h1 id="name">浅海</h1><span>SHALLOWS</span></header>
+<p id="hint">单击水面，附近的小鱼会游过来。</p>
+<label class="row">场景<select id="scene"></select></label>
+<label class="row"><span id="densityName">鱼群密度</span><select id="density"><option value=".38">稀疏</option><option value=".68">适中</option><option value="1" selected>繁盛</option></select></label>
+<label class="row"><span id="actionName">点击涟漪</span><input type="checkbox" role="switch" id="interaction" checked></label>
+<footer><button id="pause" type="button">暂停游动</button><button id="full" type="button">全屏观赏</button></footer>
+</section>
+<button id="gear" aria-label="场景设置" title="场景设置" aria-controls="panel" aria-expanded="false" class="glass">
+<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M2.5 7c3.3 0 3.3-2.7 6.5-2.7 3.1 0 3.2 2.7 6.4 2.7s3.3-2.7 6.1-2.7M2.5 13c3.3 0 3.3-2.7 6.5-2.7 3.1 0 3.2 2.7 6.4 2.7s3.3-2.7 6.1-2.7M2.5 19c3.3 0 3.3-2.7 6.5-2.7 3.1 0 3.2 2.7 6.4 2.7s3.3-2.7 6.1-2.7"/>
+</svg></button>
+</div>
+<div id="error" class="glass" role="alert" hidden></div>
+<script>
+/* SOURCE */
+</script>
+</body></html>

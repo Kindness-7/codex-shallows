@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>浅海 · 场景库</title>
+<style>
+/* CSS */
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true" class="mark">
+      <path fill="currentColor" d="M2 22C7 13 11 10 17 10s11 9 20 3c-5 9-10 11-16 9-6-2-11-8-19 0Z"/>
+      <path fill="currentColor" d="M2 31c5-8 10-11 17-9 5 2 10 7 19-1-5 10-10 13-17 10S10 24 2 31Z"/>
+      <circle cx="28.5" cy="7.5" r="3" fill="currentColor"/>
+    </svg>
+    <span>浅海</span>
+  </div>
+  <div class="tools">
+    <button id="mode" title="查看运行方式" aria-haspopup="dialog"><span id="led"></span><span id="status">本地预览</span><i data-icon="info"></i></button>
+    <span class="separator"></span>
+    <label class="switchRow" id="enableRow"><span>启用背景</span><input type="checkbox" id="visible" role="switch" checked></label>
+  </div>
+</header>
+<main>
+  <div class="left">
+    <section class="viewer" id="viewer" aria-label="实时预览">
+      <div class="paper" id="paper" hidden>
+        <div class="rail"><div></div><b></b><b></b><b></b><span></span><b></b><b></b><b></b><b></b></div>
+        <div class="conversation"><strong>今天想做点什么？</strong><div class="composer"><span>发消息</span><span class="up"><i data-icon="up"></i></span></div></div>
+      </div>
+      <canvas id="picture" role="img" aria-label="动态场景"></canvas>
+      <div class="vignette"></div>
+      <div class="viewToggle glass" role="group" aria-label="预览方式">
+        <button id="original" aria-pressed="true">原景</button>
+        <button id="mock" aria-pressed="false">Codex 效果</button>
+      </div>
+      <button id="theme" class="glass circle" aria-label="切换预览的明暗外观" title="切换预览的明暗外观" hidden><i data-icon="moon"></i></button>
+      <div class="caption"><h1 id="name"></h1><p id="desc"></p></div>
+      <div class="viewerControls">
+        <button id="pause" class="glass circle" title="暂停动画" aria-label="暂停动画"><i data-icon="pause"></i></button>
+        <button id="expand" class="glass circle" title="放大预览" aria-label="放大预览"><i data-icon="expand"></i></button>
+      </div>
+      <p class="error" id="error" role="alert" hidden></p>
+    </section>
+    <section class="library" aria-labelledby="gallery">
+      <div class="row galleryHead">
+        <div class="nameCount"><h2 id="gallery">场景库</h2><span id="count"></span></div>
+        <div class="arrows"><button id="prev" title="上一页" aria-label="上一页" hidden><i data-icon="left"></i></button><button id="next" title="下一页" aria-label="下一页" hidden><i data-icon="right"></i></button>
+          <button id="add" class="add"><i data-icon="add"></i>导入图片</button>
+          <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+        </div>
+      </div>
+      <div class="tiles" id="tiles" aria-label="选择背景场景"></div>
+    </section>
+  </div>
+  <aside aria-labelledby="custom">
+    <div class="row intro"><h2 id="custom">场景设置</h2>
+      <button id="reset" class="quiet" title="重置当前场景"><i data-icon="reset"></i>重置</button>
+    </div>
+    <div class="sliders">
+      <div class="field">
+        <div class="row"><label for="intensity"><i data-icon="opacity"></i>背景浓度</label><output for="intensity" id="strengthValue"></output></div>
+        <input type="range" id="intensity" min="10" max="100" step="1" value="60">
+      </div>
+      <div class="field">
+        <div class="row"><label for="speed"><i data-icon="speed"></i>动画速度</label><output for="speed" id="speedValue"></output></div>
+        <input type="range" id="speed" min="4" max="16" step="1" value="10">
+      </div>
+      <div class="field densityField">
+        <div class="row"><label id="amount"><i id="densityIcon" data-icon="fish"></i><span id="densityLabel">鱼群密度</span></label></div>
+        <div class="segment" id="density" role="group" aria-labelledby="amount">
+          <button data-level="0">稀疏</button><button data-level="1">适中</button><button data-level="2">繁盛</button>
+        </div>
+      </div>
+    </div>
+    <div class="switches">
+      <label class="setting"><span class="fieldIcon"><i data-icon="tap"></i></span>
+        <span class="settingText"><span id="actionName">点击涟漪</span><small id="hint"></small></span>
+        <input type="checkbox" id="interactive" role="switch" checked>
+      </label>
+      <label class="setting"><span class="fieldIcon"><i data-icon="leaf"></i></span>
+        <span class="settingText"><span>节能模式</span><small id="powerHint">降低帧率，减少耗电。</small></span>
+        <input type="checkbox" id="economy" role="switch">
+      </label>
+    </div>
+    <div class="bottom">
+      <button class="primary" id="go"><span>在 Codex 中查看</span><i data-icon="go"></i></button>
+    </div>
+  </aside>
+</main>
+<dialog id="details" aria-labelledby="helpTitle">
+  <button class="close" id="dismiss" aria-label="关闭"><i data-icon="cross"></i></button>
+  <h2 id="helpTitle">显示方式</h2>
+  <div id="detailsBody"></div>
+  <button class="primary" id="ok">知道了</button>
+</dialog>
+<dialog id="removeBox" aria-labelledby="removeTitle">
+  <h2 id="removeTitle">移出场景库？</h2><p id="removeText"></p>
+  <div class="options"><button id="cancelRemove">取消</button><button id="confirmRemove">移出</button></div>
+</dialog>
+<div role="status" aria-live="polite" id="toast" hidden></div>
+<script>
+/* SOURCE */
+</script>
+</body>
+</html>

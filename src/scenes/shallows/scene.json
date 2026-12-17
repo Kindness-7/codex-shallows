@@ -1,0 +1,11 @@
+{
+  "id": "shallows",
+  "order": 10,
+  "name": "珊瑚浅海",
+  "description": "银鱼掠过珊瑚，海龟沿着浅滩慢游。",
+  "action": "点击涟漪",
+  "hint": "单击水面起波，附近的小鱼会游过来。",
+  "densityIcon": "fish",
+  "densityLabel": "鱼群密度",
+  "asset": "shallows.png"
+}

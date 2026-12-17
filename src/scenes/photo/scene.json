@@ -1,0 +1,10 @@
+{
+  "id": "photo",
+  "order": 1000,
+  "name": "本地图片",
+  "description": "用自己的照片搭配轻柔微光。",
+  "action": "点击微光",
+  "hint": "单击画面，点亮一簇微光。",
+  "densityLabel": "微光密度",
+  "template": true
+}
