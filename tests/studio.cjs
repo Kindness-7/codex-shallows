@@ -24,8 +24,21 @@ try {
   const snap=id=>p.screenshot({path:views+'/'+id+'.png'});
   await ready('shallows');
   assert.equal(await p.locator('.pick[aria-pressed=true]').count(),1);
-  assert.ok(await p.locator('.pick').count()>=3);
+  const builtin=JSON.parse(fs.readFileSync('.build/scenes.json','utf8')).filter(s=>!s.template);
+  assert.ok(builtin.length>=9);
+  assert.equal(await p.locator('.pick').count(),builtin.length);
+  assert.equal(await p.locator('#count').textContent(),String(builtin.length));
   assert.ok(await p.locator('img').evaluateAll(images=>images.every(i=>i.complete&&i.naturalWidth>100)));
+  // Verify paging in both directions. Reading during a smooth scroll can
+  // produce a partial tile, so wait for the expected card to snap first.
+  for(const [arrow,first] of [['next',3],['next',6],['prev',3],['prev',0]]) {
+    await p.click('#'+arrow);
+    await p.waitForFunction(index=>{
+      const strip=document.getElementById('tiles');
+      const left=strip.getBoundingClientRect().left+parseFloat(getComputedStyle(strip).paddingLeft);
+      return Math.abs(strip.querySelectorAll('.pick')[index].getBoundingClientRect().left-left)<1.5;
+    },first,{timeout:12000});
+  }
   await snap('gallery');
   const frame=await p.locator('canvas').boundingBox();
   const cx=frame.x+frame.width*.64,cy=frame.y+frame.height*.42;

@@ -1,6 +1,6 @@
 {
   "id": "mist",
-  "order": 50,
+  "order": 100,
   "name": "晨雾",
   "description": "薄雾在远山上缓缓流动。",
   "densityLabel": "雾气浓度",

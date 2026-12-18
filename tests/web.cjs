@@ -116,7 +116,7 @@ async function snap(page,tag,transparent=false){
     await delay(160);await snap(host,'thread-light');
     await host.evaluate(()=>document.documentElement.dataset.theme='dark');await delay(230);
     await snap(host,'thread-dark');
-    for(const id of ['aurora','evening','shallows']) {
+    for(const id of ['aurora','evening','tide','dunes','orbit','quack','toast','moo','shallows']) {
       await host.evaluate(scene=>window.__shallowSeaDesktop.set({scene}),id);
       await host.waitForFunction(scene=>window.__shallowSeaDesktop.status().scene===scene,id);
       assert.equal(await host.locator('[data-ocean-water]').count(),1);

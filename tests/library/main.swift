@@ -13,8 +13,12 @@ func readLibrary() throws -> SceneLibrary {try SceneLibrary(manifest:manifest,de
 d.set(1,forKey:"density");d.set(0,forKey:"intensity")
 let initial=try readLibrary()
 precondition(initial.id=="shallows" && initial.profile.intensity==39 && initial.profile.density==1)
-precondition(initial.all.count>=3 && initial.profile.interactive)
+precondition(initial.all.count>=9 && initial.profile.interactive)
 precondition(!initial.select("../../bogus"))
+for key in ["tide","dunes","orbit","quack","toast","moo"] {
+    precondition(initial.select(key) && initial.spec.id==key && initial.spec.template != true)
+}
+precondition(initial.select("shallows"))
 initial.change("speed",7)
 initial.change("interactive",false)
 precondition(initial.select("aurora"))

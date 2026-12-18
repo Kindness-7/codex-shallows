@@ -9,6 +9,7 @@ if ! node -e 'require("playwright");require("sharp")' >/dev/null 2>&1; then
 fi
 node tests/web.cjs
 node tests/studio.cjs
+node tests/scenes.cjs
 node tests/extension.cjs
 if [ "$(uname -s)" = Darwin ]; then
     swiftc -swift-version 5 -typecheck src/native/*.swift

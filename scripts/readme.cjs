@@ -136,8 +136,12 @@ async function mini(browser,scene) {
   for(let f=0;f<n;f++) {
     const encoded=await page.evaluate(({f,scene})=>{
       if(f===12) {
-        const clicks={shallows:[360,130],aurora:[385,77],evening:[247,149]};
-        window.__shallowSea.point(...clicks[scene],true);
+        const clicks={
+          shallows:[360,130],aurora:[385,77],evening:[247,149],
+          tide:[395,259],dunes:[245,208],orbit:[216,116],
+          quack:[207,176],toast:[347,164],moo:[377,222]
+        };
+        window.__shallowSea.point(...(clicks[scene]||[294,168]),true);
       }
       window.renderFrame(1+80*f);
       return document.querySelector('#water').toDataURL('image/png').split(',')[1];
@@ -148,7 +152,7 @@ async function mini(browser,scene) {
   }
   await page.close();
   const gif=await sharp(raw,{raw:{width:w,height:n*h,pageHeight:h,channels:3}})
-    .gif({loop:0,delay:Array(n).fill(80),colours:256,dither:.055,effort:3,interFrameMaxError:11,interPaletteMaxError:16}).toBuffer();
+    .gif({loop:0,delay:Array(n).fill(80),keepDuplicateFrames:true,colours:256,dither:.055,effort:3,interFrameMaxError:11,interPaletteMaxError:16}).toBuffer();
   const meta=await sharp(gif,{animated:true}).metadata();
   assert.equal(meta.pages,n);
   assert.equal(meta.delay.reduce((sum,ms)=>sum+ms,0),n*80);
@@ -166,7 +170,10 @@ async function mini(browser,scene) {
     }
     if(all||process.argv.includes('--animated-only'))await animate(browser);
     if(all||process.argv.includes('--covers-only')){
-      for(const scene of ['shallows','aurora','evening'])await mini(browser,scene);
+      const scenes=JSON.parse(fs.readFileSync('.build/scenes.json','utf8')).filter(s=>!s.template).map(s=>s.id);
+      const requested=process.argv.slice(2).filter(arg=>!arg.startsWith('--'));
+      for(const id of requested)assert.ok(scenes.includes(id),'Unknown scene: '+id);
+      for(const scene of requested.length?requested:scenes)await mini(browser,scene);
     }
   }finally{await browser.close()}
 })().catch(e=>{console.error(e.message.slice(0,420),e.stack?.split('\n').slice(-3));process.exitCode=1});
