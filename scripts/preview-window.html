@@ -1,0 +1,91 @@
+<!-- A fictional workspace. This fragment is only used by readme.cjs. -->
+<style>
+:root {--ink:#161b21;--dim:#5a6067;--quiet:#80868c;--border:#14273321;--glass:#ffffff82;--bubble:#2235450b;--left:#f9fafb;--field:#ffffffdb;--wash:#ffffff;--up:#78818a;--soft:#1525340d;--wind:rgba(35,55,77,.07)}
+:root[data-theme=dark]{--ink:#f4f9ff;--dim:#d5e3eb;--quiet:#b0c4d0;--border:#eefaff29;--glass:#061d30aa;--bubble:#dceaff24;--left:#041d304d;--field:#061c33bd;--wash:#0a2339;--up:#d9edf3;--soft:#effaff1e;--wind:#001c3033}
+body{background:var(--wash)!important}
+#controls,#error{display:none!important}
+#water{z-index:1;pointer-events:none}
+[data-theme=dark] #water{z-index:0}
+#demo{--side:19%;position:absolute;inset:0;display:grid;grid-template-columns:var(--side) 1fr;overflow:hidden;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.005em;-webkit-font-smoothing:antialiased}
+[data-theme=dark] #demo{z-index:1}
+#demo *{box-sizing:border-box}
+#demo .rowx{display:flex;align-items:center}
+#demo svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+#demo .sm{width:15px;height:15px}
+#demo .spacer{flex:1}
+#demo .sidebar{background:var(--left);border-right:1px solid var(--border);padding:0 12px 14px;display:flex;flex-direction:column;min-width:0}
+#demo .toolbar{height:44px;gap:15px;padding:0 5px;color:var(--dim)}
+#demo .lights{display:flex;gap:8px;margin-right:3px}
+#demo .lights i{display:block;width:12px;height:12px;border-radius:50%;background:#ff6059;box-shadow:inset 0 0 0 .6px #0002}
+#demo .lights i:nth-child(2){background:#ffbd43}
+#demo .lights i:nth-child(3){background:#28ca43}
+#demo .faint{opacity:.43}
+#demo .brandline{margin:10px 6px 10px;gap:15px;color:var(--dim)}
+#demo strong{font-weight:610}
+#demo .brandline strong{font-size:20px;color:var(--ink);letter-spacing:-.4px}
+#demo .group{color:var(--quiet);font-size:13px;margin:24px 7px 7px;font-weight:500}
+#demo .entry{gap:10px;font-size:14px;padding:0 8px;height:35px;min-height:29px;margin:1px 0;color:var(--ink)}
+#demo .entry svg{color:var(--dim);width:17px;height:17px}
+#demo .active{border-radius:9px;background:var(--soft);font-weight:520}
+#demo .settings{color:var(--dim);margin:0 7px;gap:9px;font-size:14px}
+#demo .work{position:relative;min-width:0}
+#demo .bar{display:flex;align-items:center;gap:9px;height:44px;padding:0 18px;font-size:15px;font-weight:540}
+#demo .bar svg{color:var(--dim)}
+#demo .bar .split{margin-left:9px}
+#demo .transcript{position:absolute;inset:0 22% 0 7.1%;display:flex;flex-direction:column;pointer-events:none}
+#demo .prompt{align-self:flex-end;margin-top:8.9vh;font-size:15px;border-radius:20px;background:var(--bubble);padding:10px 17px}
+#demo .reply{margin:5.4vh 0 0;font-size:16px;line-height:1.75;color:var(--ink)}
+#demo .actions{margin-top:12px;gap:13px;color:var(--quiet)}
+#demo .actions svg{width:16px;height:16px}
+#demo .box{margin-top:auto;margin-bottom:17px;border-radius:21px;background:var(--field);border:1px solid var(--border);box-shadow:0 3px 11px var(--wind);padding:15px 15px 12px 17px;font-size:14px;color:var(--quiet)}
+#demo .bottom{margin-top:27px;gap:13px;color:var(--dim)}
+#demo .bottom .tools{gap:7px;font-size:13px}
+#demo .bottom .tools svg{width:15px;height:15px}
+#demo .send{width:28px;height:28px;border-radius:50%;background:var(--up);color:var(--wash);justify-content:center;margin-left:1px}
+#demo .inspector{position:absolute;top:47px;right:14px;width:22.4%;min-width:191px;max-width:258px;display:flex;flex-direction:column;gap:0;border-radius:16px;background:var(--glass);border:1px solid var(--border);padding:0 16px;box-shadow:0 3px 12px var(--wind);color:var(--dim);font-size:14px}
+#demo .section{padding:13px 0 15px}
+#demo .section+.section{border-top:1px solid var(--border)}
+#demo .section .rowx{justify-content:space-between;font-weight:520}
+#demo .section .rowx svg{width:17px;height:17px}
+#demo .section .detail{margin-top:9px;color:var(--quiet);font-size:13px}
+#demo .prompt{margin-right:6.2%}
+#demo .box{margin-right:6.2%}
+#tap-cursor{position:absolute;height:23px;width:18px;z-index:3;filter:drop-shadow(0 1px 1px #08172366);transform-origin:0 0;pointer-events:none;opacity:0}
+</style>
+<div id="demo">
+  <aside class="sidebar">
+    <div class="rowx toolbar"><div class="lights"><i></i><i></i><i></i></div><i data-symbol="sidebar"></i><span class="spacer"></span><i data-symbol="back"></i><i class="faint" data-symbol="next"></i></div>
+    <div class="rowx brandline"><strong class="rowx">Codex<i data-symbol="down"></i></strong><span class="spacer"></span><i data-symbol="bell"></i><i data-symbol="search"></i></div>
+    <div class="entry rowx"><i data-symbol="edit"></i>新对话</div>
+    <div class="entry rowx"><i data-symbol="plug"></i>插件</div>
+    <div class="entry rowx"><i data-symbol="more"></i>更多</div>
+    <div class="group">项目</div>
+    <div class="entry rowx"><i data-symbol="folder"></i>潮汐手记</div>
+    <div class="entry rowx"><i data-symbol="folder"></i>海风电台</div>
+    <div class="entry rowx"><i data-symbol="folder"></i>岛屿图鉴</div>
+    <div class="group">最近对话</div>
+    <div class="entry rowx active">浅海旁白</div>
+    <div class="entry rowx">绘制珊瑚礁地图</div>
+    <div class="entry rowx">日落时的配色</div>
+    <div class="entry rowx">整理潮汐观测笔记</div>
+    <div class="entry rowx">设计一张海报</div>
+    <span class="spacer"></span>
+    <div class="rowx settings"><i data-symbol="settings"></i>设置</div>
+  </aside>
+  <div class="work">
+    <div class="bar">浅海旁白<i data-symbol="down"></i><span class="spacer"></span><i data-symbol="tune"></i><i class="split" data-symbol="sideRight"></i></div>
+    <div class="transcript">
+      <div class="prompt">给这片浅海写一句旁白。</div>
+      <div class="reply">潮水漫过沙滩，一群小鱼正把阳光带向深海。</div>
+      <div class="actions rowx"><i data-symbol="copy"></i><i data-symbol="dots"></i></div>
+      <div class="box">向 Codex 发送消息
+        <div class="rowx bottom"><i data-symbol="plus"></i><span class="rowx tools"><i data-symbol="shield"></i>默认权限<i data-symbol="down"></i></span><span class="spacer"></span><span class="rowx tools">自动<i data-symbol="down"></i></span><span class="send rowx"><i data-symbol="up"></i></span></div>
+      </div>
+    </div>
+    <div class="inspector">
+      <div class="section"><div class="rowx">输出<i data-symbol="plus"></i></div><div class="detail">创建输出</div></div>
+      <div class="section"><div class="rowx">来源<i data-symbol="plus"></i></div><div class="detail">添加文件或连接应用</div></div>
+    </div>
+  </div>
+</div>
+<svg id="tap-cursor" viewBox="0 0 18 23" aria-hidden="true"><path d="M2 2 2.2 18.4 6.4 14.4 9.8 21.6 13.3 20 10 13 16.3 13Z" stroke-linejoin="round" stroke-width="1.45" stroke="white" fill="#16212a"/></svg>

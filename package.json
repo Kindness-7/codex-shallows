@@ -10,6 +10,7 @@
     "build:mac": "bash scripts/build.sh",
     "scene": "node scripts/new-scene.mjs",
     "covers": "node scripts/covers.cjs",
+    "preview:readme": "node scripts/build.mjs && node scripts/readme.cjs",
     "test": "bash scripts/test.sh",
     "test:unit": "node --test tests/sea.test.mjs"
   },
