@@ -1,0 +1,10 @@
+{
+  "id": "toast",
+  "order": 80,
+  "name": "猫面包机",
+  "description": "一片吐司，半只橘猫，全熟的星期一。",
+  "densityLabel": "碎屑密度",
+  "action": "点击翻面",
+  "hint": "单击让猫吐司翻个跟头，顺便撒一地面包屑。",
+  "densityIcon": "stars"
+}

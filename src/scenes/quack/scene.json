@@ -1,0 +1,10 @@
+{
+  "id": "quack",
+  "order": 70,
+  "name": "鸭力山大",
+  "description": "墨镜一戴，今天的活明天再说。",
+  "densityLabel": "泡泡密度",
+  "action": "点击出警",
+  "hint": "单击召唤一只尖叫的小黄鸭。",
+  "densityIcon": "stars"
+}

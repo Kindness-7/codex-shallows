@@ -43,6 +43,12 @@ try {
   await p.mouse.click(cx,cy);
   assert.ok((await stats()).effect);
   await snap('gallery-aurora');
+  for(const id of ['quack','toast','moo']) {
+    await clickTile(id);
+    await p.mouse.click(cx,cy);
+    assert.ok((await stats()).effect,id);
+    await snap('gallery-'+id);
+  }
   await clickTile('evening');
   await p.click('#pause');assert.ok((await stats()).paused);
   await p.click('#expand');assert.equal(await p.locator('body').evaluate(e=>e.classList.contains('expanded')),true);
