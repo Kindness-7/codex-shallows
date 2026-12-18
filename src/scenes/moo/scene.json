@@ -1,0 +1,10 @@
+{
+  "id": "moo",
+  "order": 90,
+  "name": "牛顿请假",
+  "description": "重力下班了，奶牛还在加班。",
+  "densityLabel": "星点密度",
+  "action": "点击绑架",
+  "hint": "单击让飞碟吸走奶牛，两秒后退货。",
+  "densityIcon": "stars"
+}

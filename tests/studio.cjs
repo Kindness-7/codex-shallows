@@ -43,7 +43,7 @@ try {
   await p.mouse.click(cx,cy);
   assert.ok((await stats()).effect);
   await snap('gallery-aurora');
-  for(const id of ['tide','dunes','orbit']) {
+  for(const id of ['tide','dunes','orbit','quack','toast','moo']) {
     await clickTile(id);
     await p.mouse.click(cx,cy);
     assert.ok((await stats()).effect,id);
