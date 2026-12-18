@@ -100,7 +100,7 @@ function prefs() {
   const p=model.profile,s=scene();
   const style=modePreview?(model.mode==='integrated'?2:1):0;
   return {
-    mode:style,dark:previewDark,visible:model.inFront&&!document.hidden,
+    mode:style,dark:previewDark,visible:model.inFront&&!document.hidden&&!$('arcade').open,
     paused:model.paused,speed:p.speed/10,density:[.38,.68,1][p.density],
     strength:style===1?(.22+p.intensity*.0142):p.intensity*.01,
     fps:model.economy||model.lowPower?15:30,interactive:p.interactive,
@@ -292,8 +292,9 @@ window.shallowsStudio={
   },
   toast,
   status:()=>stage?.status(),
-  visible(inFront){model.inFront=inFront;stage?.update({visible:inFront});}
+  visible(inFront){model.inFront=inFront;stage?.update({visible:inFront&&!$('arcade').open});if(!inFront)pauseArcade();}
 };
+/* ARCADE */
 gallery();renderSettings();
 if(host)post('ready');
 try {

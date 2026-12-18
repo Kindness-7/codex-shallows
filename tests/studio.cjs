@@ -40,7 +40,25 @@ try {
     },first,{timeout:12000});
   }
   await snap('gallery');
-  const frame=await p.locator('canvas').boundingBox();
+  await p.click('#arcadeOpen');
+  const game=p.locator('#arcade');
+  const press=name=>game.getByRole('button',{name,exact:true}).click({timeout:4000});
+  await game.screenshot({path:views+'/arcade.png'});
+  for(const [start,id] of [['开始吞噬','fish'],['开始生存','sprout']]) {
+    await press(start);
+    await p.keyboard.down('ArrowRight');
+    await p.keyboard.press('Space');
+    await p.waitForTimeout(370);
+    await p.keyboard.up('ArrowRight');
+    await game.screenshot({path:views+'/'+id+'.png'});
+    await p.keyboard.press('p');
+    await press('继续游戏');
+    await press('暂停');
+    await press('返回大厅');
+  }
+  await press('关闭');
+  await p.waitForFunction(()=>window.shallowsStudio.status().visible);
+  const frame=await p.locator('#picture').boundingBox();
   const cx=frame.x+frame.width*.64,cy=frame.y+frame.height*.42;
   await p.mouse.move(cx,cy,{steps:12});assert.equal((await stats()).waves,0);
   await p.mouse.click(cx,cy);assert.equal((await stats()).waves,1);

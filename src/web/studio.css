@@ -165,3 +165,15 @@ dialog h3{font-size:14px;margin:19px 0 0;font-weight:620}
   .rail b{margin:8px 0}.rail b:nth-child(6){margin-top:15px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#arcadeOpen{color:var(--brand);background:var(--tint);padding:6px 12px;border-radius:22px;font-weight:600}
+#arcade{width:min(96vw,166vh,1250px);max-width:96vw;max-height:96vh;aspect-ratio:16/9;padding:0;border:0;background:#fff9ea;overflow:hidden;container-type:inline-size}
+#arcade canvas,#arcadeControls{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:none}
+#arcadeControls{pointer-events:none}
+#arcadeControls button{position:absolute;pointer-events:auto;color:#223e48;border-radius:1.6cqw;background:#fffdf5;font-weight:700;font-size:1.8cqw;box-shadow:0 .42cqw #253e4933;transition:filter .1s,translate .1s}
+#arcadeControls button:hover:enabled{translate:0 -.25cqw;filter:brightness(1.04)}
+#arcadeControls .primary{background:#193f48;color:white}
+#arcadeControls .card{flex-direction:column;gap:1cqw;border:.22cqw solid #2445511c}
+#arcadeControls .card span{font-size:1.42cqw;color:#48616a;font-weight:500}
+#arcadeControls .card b{font-size:1.4cqw;color:#13766d}
+#arcadeControls .bare{background:transparent;box-shadow:none;color:transparent}

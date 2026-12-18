@@ -2,7 +2,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 node scripts/build.mjs
-node --test tests/sea.test.mjs
+node --test tests/sea.test.mjs tests/rogue.test.mjs
 if ! node -e 'require("playwright");require("sharp")' >/dev/null 2>&1; then
     echo "完整测试需要开发依赖，请先运行 npm ci。" >&2
     exit 1

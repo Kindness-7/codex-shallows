@@ -20,11 +20,16 @@
     <span>浅海</span>
   </div>
   <div class="tools">
+    <button id="arcadeOpen"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h8q4 0 5 6l1 6q-1 4-6-2H8q-5 6-6 2l1-6q1-6 5-6Z"/><path d="M6 11h4m-2-2v4m7-1h.3m2-2h.3"/></svg>小游戏</button>
     <button id="mode" title="查看运行方式" aria-haspopup="dialog"><span id="led"></span><span id="status">本地预览</span><i data-icon="info"></i></button>
     <span class="separator"></span>
     <label class="switchRow" id="enableRow"><span>启用背景</span><input type="checkbox" id="visible" role="switch" checked></label>
   </div>
 </header>
+<dialog id="arcade" aria-label="浅海小游戏">
+  <canvas width="960" height="540" tabindex="0" aria-label="方向键或 WASD 移动，空格冲刺，P 暂停，Esc 返回"></canvas>
+  <div id="arcadeControls"></div>
+</dialog>
 <main>
   <div class="left">
     <section class="viewer" id="viewer" aria-label="实时预览">

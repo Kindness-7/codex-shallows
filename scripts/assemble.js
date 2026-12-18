@@ -43,7 +43,8 @@ function assemble(input) {
     if(image)covers[spec.id]='data:image/jpeg;base64,'+image;
   }
   function page(html,js) {
-    const main=web(js).replace('/* COVERS */',()=>JSON.stringify(covers));
+    const arcade=js==='studio.js'?web('rogue.mjs').replace('export function createRun','function createRun')+'\n'+web('arcade.js'):'';
+    const main=web(js).replace('/* ARCADE */',()=>arcade).replace('/* COVERS */',()=>JSON.stringify(covers));
     const payload=script(bundle+main).replace(/<\/script/gi,'<\\/script');
     return web(html).replace('/* CSS */',()=>web('studio.css')).replace('/* SOURCE */',()=>payload);
   }
