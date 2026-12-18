@@ -2,6 +2,9 @@ function pauseArcade(){arcadeUI.pause()}
 const arcadeUI=(()=>{
   const modal=$('arcade'),canvas=modal.querySelector('canvas'),controls=$('arcadeControls');
   const g=canvas.getContext('2d'),ink='#203f4b',white='#fffcf0',coral='#ff806c',mint='#9de5cd';
+  const ratio=Math.min(2,window.devicePixelRatio||1);
+  canvas.width=Math.round(960*ratio);canvas.height=Math.round(540*ratio);
+  g.scale(canvas.width/960,canvas.height/540);
   const keys=new Set();
   let run,paused=false,aim=null,dash=false,last=0,raf=0,clock=0,dirty=true;
   const phase=()=>!run?'menu':paused?'pause':run.phase;
@@ -21,7 +24,7 @@ const arcadeUI=(()=>{
     for(const [type,value] of [['span',sub],['b',tag]])if(value){
       const child=document.createElement(type);child.textContent=value;el.append(child);
     }
-    el.onclick=()=>{if(title==='冲刺'){dash=true;canvas.focus()}else change(fn)};controls.append(el);
+    el.onclick=()=>{if(fn===boost){boost();canvas.focus()}else change(fn)};controls.append(el);
   }
   function box(x,y,w,h,r,fill) {
     g.fillStyle=fill;g.beginPath();g.roundRect(x,y,w,h,r);g.fill();
@@ -158,6 +161,7 @@ const arcadeUI=(()=>{
       label(state==='rest'?'下一波恢复 1 点生命':s.fish?'薄荷色可以吃，红色要躲开':'自动瞄准最近的敌人，靠近绿色材料即可拾取',480,354,16,'#557777');
     }else label(shop?s.gear.map(v=>v.name).join(' · '):'按 1 / 2 / 3 选择，本局持续生效',480,369,16);
   }
+  const boost=()=>dash=true;
   function buttons() {
     controls.replaceChildren();
     const state=phase(),s=run;
@@ -166,7 +170,7 @@ const arcadeUI=(()=>{
       button(66,405,380,44,'开始吞噬',()=>begin(true),'primary');
       button(514,405,380,44,'开始生存',()=>begin(false),'primary');
     } else if(state==='play') {
-      button(818,16,63,35,'冲刺',()=>dash=true,'primary');
+      button(818,16,63,35,'冲刺',boost,'primary');
       button(885,16,56,35,'暂停',pause);
     } else if(state==='draft'||state==='shop') {
       s.cards.forEach((c,i)=>button(94+i*264,207,244,133,c.name,()=>s.choose(i),'card',
@@ -185,6 +189,7 @@ const arcadeUI=(()=>{
   function frame(now) {
     if(!modal.open)return;
     raf=requestAnimationFrame(frame);
+    if(!model.inFront||document.hidden){last=0;return}
     const before=phase();
     if(!dirty&&before!=='play'&&before!=='menu')return;
     let dt=last?Math.min(.08,(now-last)/1000):0;last=now;clock+=dt;
@@ -227,5 +232,6 @@ const arcadeUI=(()=>{
     stage?.update({visible:false});modal.showModal();canvas.focus();dirty=true;last=0;
     raf=requestAnimationFrame(frame);
   };
+  if(location.hash==='#arcade')$('arcadeOpen').click();
   return {pause};
 })();
