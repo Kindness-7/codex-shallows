@@ -1,0 +1,10 @@
+{
+  "id": "dunes",
+  "order": 50,
+  "name": "杏沙长风",
+  "description": "陶红沙丘层叠，细金沿着沙脊流动。",
+  "densityLabel": "流沙浓度",
+  "action": "点击扬沙",
+  "hint": "单击沙丘，扬起一缕金色细沙。",
+  "densityIcon": "stars"
+}

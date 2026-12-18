@@ -1,0 +1,10 @@
+{
+  "id": "tide",
+  "order": 40,
+  "name": "月白潮生",
+  "description": "一轮白月悬在靛蓝海面，碎银随潮起伏。",
+  "densityLabel": "波光密度",
+  "action": "点击涟漪",
+  "hint": "单击画面，泛起一圈银色波纹。",
+  "densityIcon": "stars"
+}
